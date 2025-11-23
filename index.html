@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trivia Brawl – Lobby</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="center-wrapper">
+    <main class="page">
+      <h1 class="title">Trivia Brawl</h1>
+
+      <!-- PRE-LOBBY CARD -->
+      <section id="pre-lobby" class="pre-lobby-card">
+        <h2 class="pre-lobby-title">Welcome to Trivia Brawl</h2>
+        <p class="pre-lobby-text">
+          Create a lobby, add your players and categories, then start the game when everyone is ready.
+        </p>
+        <button class="add-player prelobby-create">Create Lobby</button>
+      </section>
+
+      <section id="rules-panel" class="rules-panel">
+        <h2 class="rules-panel-title">How to play</h2>
+
+        
+
+        <div class="rules-grid">
+          <article class="rules-card">
+            <h3>1. Pick your specialty</h3>
+            <p>
+              Each player chooses a trivia category they feel confident in. Anything goes:
+              movies, science, sports, anime, memes…
+            </p>
+          </article>
+
+          <article class="rules-card">
+            <h3>2. Survive the brawl</h3>
+            <p>
+              Everyone starts with <strong>10 lives</strong>. On your turn, a question from
+              <em>your</em> category appears for everyone. You get a <strong>5-second</strong>
+              head start to answer before it becomes a speed contest.
+            </p>
+          </article>
+
+          <article class="rules-card">
+            <h3>3. Deal the damage</h3>
+            <p>
+              If <strong>you</strong> answer first: remove <strong>1 life</strong> from any player.  
+              If <strong>someone else</strong> answers your question first: <strong>you</strong> lose
+              <strong>2 lives</strong>. Last player standing wins the brawl.
+            </p>
+          </article>
+        </div>
+
+        <div class="rules-tags">
+          <span class="rules-tag">You gonna let your friends dunk on you??</span>
+        </div>
+      </section>
+
+
+      <!-- LOBBY CARD (HIDDEN UNTIL CREATED) -->
+      <section id="lobby" class="lobby-card hidden">
+        <header class="lobby-header">
+          <span>Lobby</span>
+          <button class="rules-button">Rules</button>
+        </header>
+
+        <div class="lobby-content">
+          <div class="players">
+            <ul class="players-list"></ul>
+
+            <button class="add-player lobby-add-player">add player +</button>
+          </div>
+
+          <div class="divider"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal hidden">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2>Trivia Brawl – Full Rules</h2>
+      </header>
+
+      <div class="modal-body">
+        <p><strong>Goal:</strong> Be the last player with lives left.</p>
+
+        <h3>Setup</h3>
+        <ul>
+          <li>Each player chooses a <strong>trivia category</strong>. It can be anything.</li>
+          <li>All questions are <strong>AI-generated</strong> based on those categories and the chosen difficulty.</li>
+          <li>Everyone starts with <strong>10 lives</strong>.</li>
+        </ul>
+
+        <h3>Turns</h3>
+        <ul>
+          <li>On a player’s turn, the game shows a question from <strong>their</strong> category to everyone.</li>
+          <li>The current player gets a <strong>5-second grace period</strong> to answer before others can buzz in.</li>
+          <li>After the grace period, it becomes a <strong>speed race</strong>: first correct answer wins the hit.</li>
+        </ul>
+
+        <h3>Damage</h3>
+        <ul>
+          <li>If the <strong>category owner</strong> is first to answer correctly: they choose a target and remove <strong>1 life</strong> from that player.</li>
+          <li>If <strong>any other player</strong> is first to answer correctly: the category owner loses <strong>2 lives</strong>.</li>
+        </ul>
+
+        <h3>Elimination</h3>
+        <ul>
+          <li>If a player’s lives reach <strong>0</strong>, they are eliminated from the game.</li>
+          <li>Play continues until only <strong>one player</strong> still has lives.</li>
+        </ul>
+
+        <p><strong>Tip:</strong> Choose a category you actually know, or you might watch your 10 lives vanish very fast.</p>
+      </div>
+
+      <button class="modal-close">Close</button>
+    </div>
+  </div>
+
+  <!-- Add Player Modal -->
+  <div id="add-player-modal" class="modal hidden">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2>Add Player</h2>
+      </header>
+
+      <div class="modal-body">
+        <label class="modal-label">Name</label>
+        <input id="player-name-input" class="modal-input" type="text" placeholder="Enter name">
+
+        <label class="modal-label">Category</label>
+        <input id="player-category-input" class="modal-input" type="text" placeholder="Enter category">
+      </div>
+
+      <button class="modal-confirm">Add Player</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
