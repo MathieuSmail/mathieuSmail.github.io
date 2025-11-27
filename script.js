@@ -38,6 +38,23 @@ if (preLobbySection && lobbySection && createLobbyBtn) {
   });
 }
 
+// ================================
+// BACK TO MENU BUTTON
+// ================================
+const backButton = document.querySelector('.back-button');
+
+if (backButton && preLobbySection && lobbySection && rulesPanel) {
+  backButton.addEventListener('click', () => {
+    // hide lobby
+    lobbySection.classList.add('hidden');
+
+    // show pre-lobby & rules panel
+    preLobbySection.classList.remove('hidden');
+    rulesPanel.classList.remove('hidden');
+  });
+}
+
+
 
 // ================================
 // PLAYER LIST LOGIC

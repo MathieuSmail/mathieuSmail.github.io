@@ -1,31 +1,40 @@
 /* ============================================================
-   MONOCHROMATIC GREEN GAME LOBBY THEME
+   DARK PURPLE HAZY LOBBY THEME
    ============================================================ */
 
-/* Background: deep emerald → dark mint gradient */
+/* Cosmic background: purple nebula haze */
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: radial-gradient(circle at top, #0e3528 0%, #062017 65%, #03120d 100%);
-  color: #e8f5ee;
+  background: radial-gradient(circle at top, #4a1f69 0%, #240c3a 55%, #12041d 100%);
+  color: #f2e6ff;
   position: relative;
   overflow: hidden;
 }
 
-/* Static subtle grid with soft mint dots */
+/* Floating nebula haze + drifting star particles */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-image: radial-gradient(#b5ffdd22 1.2px, transparent 0);
-  background-size: 40px 40px;
-  animation: slideDots 1s linear infinite;
-  opacity: 0.4;
+  /* star dots */
+  background-image:
+    radial-gradient(#e7b2ff22 1.3px, transparent 0),
+    radial-gradient(circle at 40% 20%, rgba(90, 20, 120, 0.25) 0%, transparent 55%),
+    radial-gradient(circle at 70% 80%, rgba(140, 50, 200, 0.18) 0%, transparent 60%);
+  background-size: 40px 40px, 100% 100%, 120% 120%;
+  animation: driftStar 10s linear infinite, hazeFloat 16s ease-in-out infinite alternate;
+  opacity: 0.45;
 }
 
-@keyframes slideDots {
-  from { background-position: 0 0; }
-  to   { background-position: 40px 0; }
+@keyframes driftStar {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to   { background-position: 40px 0, 0 0, 0 0; }
+}
+
+@keyframes hazeFloat {
+  from { filter: blur(0px); }
+  to   { filter: blur(3px); }
 }
 
 /* ============================================================
@@ -50,49 +59,44 @@ body::before {
 }
 
 /* ============================================================
-   MODERN TITLE
+   TITLE
    ============================================================ */
 
 .title {
-  font-family: "Arial", serif;
-  font-weight: 900;
-  font-size: clamp(48px, 6vw, 88px);
-  letter-spacing: 0.06em;
-  color: #c9ffe6;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f2d6ff;
   text-align: center;
-  position: relative;
-  margin-bottom: 20px;
-  text-shadow: 0 10px 18px rgba(0, 0, 0, 0.55);
+  margin-bottom: 24px;
+  text-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
 }
-
-/* Underline accent */
+/* glowing underline */
 .title::after {
   content: "";
   display: block;
   margin: 14px auto 0;
   width: 140px;
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #6affb5, #3ce68e);
-  box-shadow: 0 4px 14px rgba(0, 200, 120, 0.55);
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d07bff, #b554ff);
+  box-shadow: 0 4px 16px rgba(180, 60, 255, 0.65);
 }
 
 /* ============================================================
-   LOBBY CARD (Emerald Panel Sliding From Bottom)
+   CARDS (Pre-lobby, Rules, Lobby)
    ============================================================ */
 
+.pre-lobby-card,
+.rules-panel,
 .lobby-card {
-  background: rgba(3, 25, 17, 0.92);
-  border: 1px solid rgba(200, 255, 220, 0.08);
-  border-radius: 24px 24px 0 0;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  overflow: hidden;
-  margin-top: auto;
-  flex-grow: 1;
-  backdrop-filter: blur(6px);
+  background: rgba(40, 12, 60, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(227, 185, 255, 0.15);
+  border-radius: 26px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
 }
 
 /* ============================================================
@@ -100,10 +104,6 @@ body::before {
    ============================================================ */
 
 .pre-lobby-card {
-  background: rgba(3, 25, 17, 0.92);
-  border: 1px solid rgba(200, 255, 220, 0.08);
-  border-radius: 24px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   width: 100%;
   max-width: 700px;
   margin: 0 auto 24px;
@@ -112,41 +112,71 @@ body::before {
 }
 
 .pre-lobby-title {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
+  color: #e7c8ff;
   margin-bottom: 10px;
 }
 
 .pre-lobby-text {
-  font-size: 14px;
-  color: #a5e7c6;
+  font-size: 15px;
+  color: #d7b4ff;
   margin-bottom: 12px;
 }
+
+/* ============================================================
+   RULES PANEL
+   ============================================================ */
 
 .rules-panel {
   width: 100%;
   max-width: 900px;
   margin: 0 auto 40px;
-  padding: 24px 32px 32px;
-  border-radius: 24px;
-  background: rgba(3, 25, 17, 0.9);
-  border: 1px solid rgba(200, 255, 220, 0.12);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  padding: 28px 36px 36px;
 }
 
 .rules-panel-title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
-  margin-bottom: 12px;
-  margin-left: 12px;
+  margin-bottom: 14px;
+  margin-left: 8px;
+  color: #f2d6ff;
 }
 
-/* small “graphic” chip tags */
+/* rules grid (3 rule cards) */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.rules-card {
+  background: rgba(70, 25, 110, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 14px 18px 18px;
+  border: 1px solid rgba(227, 185, 255, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.rules-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #f4d8ff;
+}
+
+.rules-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e7cbff;
+}
+
+/* small tone-setting tagline */
 .rules-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   margin-top: 18px;
+  display: flex;
+  gap: 8px;
+  padding-left: 4px;
 }
 
 .rules-tag {
@@ -155,113 +185,97 @@ body::before {
   letter-spacing: 0.08em;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(106, 255, 181, 0.7);
-  color: #bfffe0;
-  background: radial-gradient(circle at top left, #1c6040 0, #04150e 70%);
-}
-
-/* three cards layout */
-.rules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.rules-card {
-  background: rgba(6, 35, 22, 0.95);
-  border-radius: 16px;
-  padding: 14px 16px 16px;
-  border: 1px solid rgba(186, 255, 211, 0.18);
-}
-
-.rules-card h3 {
-  font-size: 14px;
-  margin-bottom: 6px;
-}
-
-.rules-card p {
-  font-size: 13px;
-  line-height: 1.5;
-  color: #c9ffe6;
-}
-
-
-
-.pre-lobby-rules {
-  margin-top: 8px;
-  margin-bottom: 20px;
-  text-align: left;
-  font-size: 13px;
-  color: #c9ffe6;
-}
-
-.pre-lobby-rules h3 {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.pre-lobby-rules ol {
-  padding-left: 20px;
-  margin: 0;
-}
-
-.pre-lobby-rules li {
-  margin-bottom: 4px;
+  border: 1px solid #d07bff;
+  color: #f2d6ff;
+  background: radial-gradient(circle at top left, #5a2385 0%, #230c3b 80%);
 }
 
 /* ============================================================
-   LOBBY HEADER BAR
+   LOBBY HEADER
    ============================================================ */
 
+.lobby-card {
+  width: 100%;
+  max-width: 1100px;
+  margin: 40px auto 0;      /* normal spacing under the title */
+  padding-bottom: 0;
+  border-radius: 26px;      /* rounded on all corners again */
+}
+
+
 .lobby-header {
-  background: linear-gradient(90deg, #4cff82, #b9f235);
-  color: #0e3020;
+  background: linear-gradient(90deg, #b554ff, #9e43e7);
+  color: #1b0d26;
   padding: 18px 32px;
   font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 800;
-  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  border-radius: 26px;
 }
 
-.rules-button {
+.lobby-header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* ============================================================
+   BUTTONS (Rules / Menu / Add Player)
+   ============================================================ */
+
+.rules-button,
+.back-button {
   padding: 6px 18px;
   border-radius: 999px;
-  border: 1px solid #6affb5;
-  background: transparent;
-  color: #0e3020;
+  border: 1px solid #dcb5ff;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f2d6ff;
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  transition: 0.15s ease;
 }
 
-.rules-button:hover {
-  background: linear-gradient(135deg, #6affb5, #3ce68e);
-  color: #002218;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
-  transform: translateY(-1px);
+.rules-button:hover,
+.back-button:hover {
+  background: linear-gradient(135deg, #d07bff, #b554ff);
+  color: #1c0e26;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
 }
 
-.rules-button:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+.add-player {
+  margin-top: 24px;
+  padding: 10px 32px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #d07bff, #b554ff);
+  color: #1c0e26;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  transition: 0.15s ease;
+}
+
+.add-player:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6);
 }
 
 /* ============================================================
-   CONTENT AREA INSIDE CARD
+   LOBBY CONTENT + PLAYER PILLS
    ============================================================ */
 
 .lobby-content {
   display: flex;
   gap: 40px;
   padding: 28px 40px 32px;
-  align-items: flex-start;
 }
 
 .players {
@@ -270,31 +284,22 @@ body::before {
 }
 
 .players ul {
-  list-style: none;
-}
-
-.players-list {
-  list-style: none;
-  padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  padding: 0;
 }
 
-/* Player pills */
-.players li.player-row {
+
+.player-row {
+  background: rgba(80, 25, 115, 0.85);
+  border: 1px solid rgba(227, 185, 255, 0.18);
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 0;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: rgba(17, 61, 42, 0.95);
-  border: 1px solid rgba(186, 255, 211, 0.18);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
-  font-size: 15px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
 }
 
 .player-main {
@@ -303,97 +308,52 @@ body::before {
   gap: 10px;
 }
 
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #d07bff;
+}
+
 .player-name {
   font-weight: 600;
-  color: #f5fdf9;
+  color: #f9e5ff;
 }
 
 .player-category {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #a5e7c6;
+  color: #e1b5ff;
 }
 
-/* dot becomes a small mint bullet */
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: #6affb5;
-  display: inline-block;
-}
-
-/* Actions (edit/delete icons) */
-.player-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
+/* edit/delete icons */
 .player-icon {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: 0.15s ease;
 }
 
 .player-icon:hover {
-  background: rgba(106, 255, 181, 0.35);
-  transform: translateY(-1px);
+  background: rgba(215, 120, 255, 0.4);
+  transform: translateY(-2px);
 }
 
 .player-icon svg {
   width: 14px;
   height: 14px;
-  fill: #c9ffe6;
+  fill: #f2d6ff;
 }
 
-/* Divider */
-.divider {
-  width: 1px;
-  background: rgba(255, 255, 255, 0.12);
-  margin-left: auto;
-}
 
 /* ============================================================
-   BUTTON (Mint Glow Pill)
-   ============================================================ */
-
-.add-player {
-  margin-top: 24px;
-  padding: 10px 32px;
-  border-radius: 999px;
-  border: none;
-  background: linear-gradient(135deg, #6affb5, #3ce68e);
-  color: #002218;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 13px;
-  cursor: pointer;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
-
-.add-player:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.65);
-  filter: brightness(1.05);
-}
-
-.add-player:active {
-  transform: translateY(0);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-}
-
-/* ============================================================
-   POP-UPS (Rules & Add Player)
+   MODALS (Rules & Add Player)
    ============================================================ */
 
 .modal {
@@ -402,114 +362,82 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(6px);
+  background: rgba(10, 0, 20, 0.55);
+  backdrop-filter: blur(8px);
   z-index: 1000;
 }
 
 .modal-card {
   width: min(480px, 90vw);
-  background: rgba(3, 25, 17, 0.96);
-  border-radius: 20px;
-  border: 1px solid rgba(200, 255, 220, 0.12);
+  background: rgba(40, 12, 60, 0.96);
+  border-radius: 24px;
+  border: 1px solid rgba(227, 185, 255, 0.12);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
   overflow: hidden;
 }
 
 .modal-header {
   padding: 16px 24px;
-  background: linear-gradient(90deg, #b9f235, #6affb5);
-  color: #0e3020;
-  font-weight: 800;
+  background: linear-gradient(90deg, #b554ff, #d07bff);
+  color: #1c0e26;
   font-size: 18px;
+  font-weight: 800;
 }
 
 .modal-body {
-  padding: 20px 24px 24px 24px;
+  padding: 20px 24px;
   font-size: 14px;
   line-height: 1.5;
-  color: #e8f5ee;
-}
-
-.modal-body h3 {
-  margin-top: 10px;
-  margin-bottom: 4px;
-  font-size: 14px;
-  font-weight: 700;
+  color: #f2e6ff;
 }
 
 .modal-close {
-  margin: 0 24px 20px;
+  margin: 0 24px 20px auto;
   padding: 8px 20px;
   border-radius: 999px;
+  background: #3a0e57;
+  color: #f7e9ff;
   border: none;
-  background: #163b28;
-  color: #e8f5ee;
-  font-size: 13px;
-  font-weight: 500;
   cursor: pointer;
-  align-self: flex-end;
-  display: inline-block;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: 0.15s ease;
 }
 
 .modal-close:hover {
-  background: #1f5337;
-  transform: translateY(-1px);
-}
-
-.modal-close:active {
-  transform: translateY(0);
-}
-
-/* Inputs inside modal */
-.modal-label {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 6px;
-  color: #c9ffe6;
+  background: #5d1593;
+  transform: translateY(-2px);
 }
 
 .modal-input {
-  width: calc(100% - 24px);  /* leaves 12px space on each side */
-  margin: 0 auto 18px auto;  /* centers the input and keeps bottom gap */
-
+  width: calc(100% - 24px);
+  margin: 0 auto 18px;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(200,255,220,0.18);
-  background: rgba(12, 37, 23, 0.9);
-  color: #e8f5ee;
-  font-size: 14px;
+  border: 1px solid rgba(227, 185, 255, 0.22);
+  background: rgba(28, 10, 42, 0.9);
+  color: #f7e9ff;
   outline: none;
 }
 
 .modal-input:focus {
-  border: 1px solid #6affb5;
+  border-color: #d07bff;
 }
 
-/* Confirm button */
 .modal-confirm {
   display: block;
-  margin: 0 24px 20px auto;
+  margin: 0 24px 24px auto;
   padding: 10px 28px;
   border-radius: 999px;
   border: none;
-  background: linear-gradient(135deg, #6affb5, #3ce68e);
-  color: #002218;
+  background: linear-gradient(135deg, #d07bff, #b554ff);
+  color: #1c0e26;
   font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.05em;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: 0.15s ease;
 }
 
 .modal-confirm:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.45);
-}
-
-.modal-confirm:active {
-  transform: translateY(0);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
 }
 
 /* ============================================================
